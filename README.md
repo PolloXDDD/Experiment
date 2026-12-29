@@ -18,6 +18,29 @@ The challenge is to fix b once and for all while allowing m to depend on n. No p
 
 [Encoding.lean](Encoding.lean) gives a binary description for every clocked machine and proves that decoding recovers it. A description that yields a nondeterministic table on the deterministic side is mapped to a rejecting machine. Every deterministic machine has a genuine description. The input numbering is a bijection, with shorter words first. Theorem `bits_iff` expresses the bound directly in bits.
 
+## A two-line argument with arbitrary types
+
+[ChoicePrinciple.lean](ChoicePrinciple.lean) proves the following using classical choice.
+
+```lean
+theorem against_every_rule {X : Type u} {Y : Type v} (R : X → Y → Prop) :
+    (∀ f : X → Y, ∃ x, R x (f x)) ↔ ∃ x, ∀ y, R x y := by
+  simpa only [not_exists, Classical.not_forall, Classical.not_not] using
+    (not_congr (Classical.skolem (p := fun x y => ¬ R x y))).symm
+```
+
+If each candidate x failed somewhere, choice could assign one defeating challenge f(x) to every candidate. Defeating **every** such assignment therefore gives a universally successful candidate.
+
+Substitute $R(b,n) = \exists m\;T(b,n,m)$. The theorem `rules_iff` in [Challenges.lean](Challenges.lean) makes the remaining claim equivalent to
+
+$$
+\forall f : \mathbb N \to \mathbb N,\quad \exists b,m\; T(b,f(b),m).
+$$
+
+Now the budget b may depend on the whole function f. The quantifier covers arbitrary functions, including noncomputable ones. Bounded functions pass unconditionally. No countable list can dominate every function pointwise.
+
+[Diagonal.lean](Diagonal.lean) gives an explicit deterministic witness for each finite stage. A related diagonal construction defeats all machines with descriptions of length at most d. Its pointwise limit falls outside NP itself, so this sequence does not yield the language we need.
+
 ## The finite-pool theorem
 
 [Machines.lean](Machines.lean) defines P and NP as classes of Boolean languages and proves `Clocked.separation_iff`.
