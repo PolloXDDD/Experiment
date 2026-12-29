@@ -7,4 +7,4 @@ warningAsError = true
 
 [[lean_lib]]
 name = "Experiment"
-roots = ["Generality", "Principle", "Reductions"]
+roots = ["Generality", "Principle", "Reductions", "FiniteEvidence"]

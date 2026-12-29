@@ -2,7 +2,7 @@
 
 Can a proof establish that one language escapes every polynomial bound without identifying the language in advance?
 
-**Status.** Lean verifies a general separation principle and a reduction to a fixed level. The required lower bound for P versus NP is open.
+**Status.** Lean verifies a general separation principle, a reduction to a fixed level and a counterexample to a tempting shortcut. The required lower bound for P versus NP is open.
 
 ## The five-line proof
 
@@ -37,6 +37,22 @@ The following interpretation uses standard complexity theory. The Lean files ver
 * Take b to be any NP-complete language under polynomial-time many-one reductions. Its cone is NP by completeness and closure under these reductions.
 
 The open step is to establish, for every k, the existence of a language that reduces to b in linear time and has no deterministic decision procedure within grade k. Allowing a different language for each k is valid. The equivalence alone gives no such lower bound.
+
+## Why matching levels can mislead
+
+Suppose the grade-k level for a is strictly smaller than the grade-k level for b at **every** k. An object that escapes at grade k might enter the first cone at grade k + 1. [FiniteEvidence.lean](FiniteEvidence.lean) proves this can happen even with monotone levels, identities and composition.
+
+The example uses pairs of natural numbers. A grade-k comparison allows the first coordinate of the source to exceed the target's by at most k. The second coordinate may increase only if k exceeds a chosen cutoff and a proposition p holds. The two targets are (0, 0) and (1, 1).
+
+| What is observable? | p is true | p is false |
+| --- | --- | --- |
+| Every comparison through the cutoff | Identical | Identical |
+| Inclusion at each matching grade | Strict | Strict |
+| The two unions | Equal | Different |
+
+For example, (k + 1, 0) witnesses strict inclusion at grade k in both systems. The theorem `equality_iff` proves equality of the unions exactly when p holds. The theorem `no_cutoff` fixes one separated system and produces a matching equal system for every cutoff.
+
+This rules out a general inference from bounded observations of the reduction relation. It leaves open proofs that use further structure or reason about all grades at once.
 
 ## Verification
 
