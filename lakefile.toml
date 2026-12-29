@@ -1,0 +1,10 @@
+name = "experiment"
+version = "0.1.0"
+defaultTargets = ["Experiment"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Experiment"
+roots = ["Generality", "Principle", "Reductions"]
