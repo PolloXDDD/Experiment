@@ -1,5 +1,6 @@
 import Lookup
 import FiniteTests
+import Arithmetic
 
 /- Kernel-checked examples. A failed assertion prevents the project from building. -/
 namespace Checks
@@ -48,5 +49,15 @@ example : Window singleton singleton 4 3 4 := by decide
 example : ¬ Window singleton singleton 3 3 4 := by decide
 example : ¬ Window singleton singleton 0 0 0 := by decide
 example : Window singleton singleton 1 0 0 := by decide
+
+example : decode (encode firstBit.val) = firstBit.val := by decide
+example : decodeD (encode firstBit.val) = firstBit := by decide
+example : decode (encode ⟨[moveOnce, fork], 2, 3⟩) = ⟨[moveOnce, fork], 2, 3⟩ :=
+  by decide
+example : index [true, false] = 4 := by decide
+example : word 4 = [true, false] := by decide
+example : ¬ Arithmetic.Test 0 0 0 := by decide
+example : Arithmetic.Test 1 0 0 := by decide
+example : ¬ Arithmetic.Test 4 4 4 := by decide
 
 end Checks

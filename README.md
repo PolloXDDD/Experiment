@@ -4,7 +4,21 @@ Can a proof establish that one language escapes every polynomial bound without i
 
 **Status.** Lean verifies an exact finite-test characterization for a clocked Turing machine model. The existence of a fixed pool that passes every challenge remains open. This project has not proved P ≠ NP.
 
-## The main theorem
+## What one number would have to do
+
+The most compact target is in [Arithmetic.lean](Arithmetic.lean). Each test $T(b,n,m)$ asks whether **one** of the first b candidate descriptions disagrees with **each** of the first n deterministic descriptions on at least one of the first m input words. The input may vary with the opponent. For any fixed triple, the test is decidable.
+
+| Statement | Status in the clocked model |
+| --- | --- |
+| $\forall n\;\exists b,m\; T(b,n,m)$ | Proved in `finite_stage`. |
+| $\exists b\;\forall n\;\exists m\; T(b,n,m)$ | Equivalent to P ≠ NP by `Clocked.Arithmetic.separation_iff`. Open. |
+| $\exists b,m\;\forall n\; T(b,n,m)$ | Refuted by `no_fixed_inputs`. |
+
+The challenge is to fix b once and for all while allowing m to depend on n. No particular machine has to be identified.
+
+[Encoding.lean](Encoding.lean) gives a binary description for every clocked machine and proves that decoding recovers it. A description that yields a nondeterministic table on the deterministic side is mapped to a rejecting machine. Every deterministic machine has a genuine description. The input numbering is a bijection, with shorter words first. Theorem `bits_iff` expresses the bound directly in bits.
+
+## The finite-pool theorem
 
 [Machines.lean](Machines.lean) defines P and NP as classes of Boolean languages and proves `Clocked.separation_iff`.
 
