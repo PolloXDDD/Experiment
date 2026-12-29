@@ -1,5 +1,7 @@
 # Proof notes
 
+[Generality.lean](Generality.lean) starts with the distinction between an arbitrary matrix and the existence of some matrix. The separation arguments below work with arbitrary objects before specializing to machines.
+
 ## What one number would have to do
 
 The numerical criterion is in [Arithmetic.lean](Arithmetic.lean). Each test $T(b,n,m)$ asks whether **one** of the first b candidate descriptions disagrees with **each** of the first n deterministic descriptions on at least one of the first m input words. The input may vary with the opponent. For any fixed triple, the test is decidable.
@@ -54,7 +56,7 @@ theorem separation_iff :
 
 Choose one **fixed finite pool** of nondeterministic machines. An opponent supplies any finite list of deterministic machines. A passing test gives a finite list of words and one pool member that disagrees with each opponent on at least one listed word. The member and the words may depend on the opponent list.
 
-Why does this suffice? If every pool member had a deterministic equivalent, one could put one such equivalent per member into a single finite list. No member could pass against that list. Under this hypothesis, the proof establishes existence without identifying the survivor. The reverse direction uses a singleton pool.
+Why does this suffice? If every pool member had a deterministic equivalent, one could put one such equivalent per member into a single finite list. No member could pass against that list. A pool that passes every list must therefore contain a survivor, even if the proof never identifies which member it is. The reverse direction uses a singleton pool.
 
 [FinitePool.lean](FinitePool.lean) proves this for arbitrary types of candidates, tests, inputs and outputs. Its central lemma, `compact`, uses no special feature of machines. Every fixed triple of lists in `Clocked.Passes` is decidable. The quantifier over **all** test lists remains unbounded.
 
@@ -62,7 +64,7 @@ Why does this suffice? If every pool member had a deterministic equivalent, one 
 
 Each machine has a finite transition table and a clock $(c+1)(n+1)^d$. A configuration uses a two-way infinite tape with symbols zero, one and blank. An accepting branch must reach an accept instruction within its clock. A deterministic machine has at most one action per state and scanned symbol. In this model, `Clocked.inclusion` follows by forgetting that restriction.
 
-The clock measures transitions along one branch. The Lean interpreter can explore many branches. The development defines these classes directly and leaves the standard simulation between machine conventions outside the formal proof.
+The clock measures transitions along one branch. The Lean interpreter can explore many branches. [Semantics.lean](Semantics.lean) defines an accepting branch inductively and proves both directions of the correspondence with the interpreter. It also proves uniqueness of the action offered by a deterministic machine whenever an action is available. The development leaves the standard simulation between machine conventions outside the formal proof.
 
 ### The exact role of the pool size
 

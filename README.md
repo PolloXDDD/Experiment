@@ -1,6 +1,6 @@
 # Nonconstructive class separation in Lean 4
 
-**P versus NP remains open.** This project proves a two-line logical principle, specializes it to clocked Turing machines, and establishes exactly when a finite comparison can succeed. The missing step is to prove that one description bound works against arbitrarily many opponents.
+**P versus NP remains open.** This project proves an abstract principle in two lines of Lean, specializes it to clocked Turing machines, and gives exact bounds for tests with fixed inputs. The missing step is to prove that one description bound works against arbitrarily many opponents.
 
 ## The abstract argument
 
@@ -25,7 +25,7 @@ Let $T(b,n,m)$ mean that one of the first $b$ nondeterministic descriptions disa
 | --- | --- |
 | $\forall n\;\exists b,m\;T(b,n,m)$ | [Proved](Diagonal.lean). The candidate bound may grow. |
 | $\exists b\;\forall n\;\exists m\;T(b,n,m)$ | [Equivalent to P ≠ NP](Arithmetic.lean). Open. |
-| $\exists b,m\;\forall n\;T(b,n,m)$ | [Refuted](Lookup.lean). Fixed inputs allow lookup tables. |
+| $\exists b,m\;\forall n\;T(b,n,m)$ | [Refuted](Arithmetic.lean). Fixed inputs allow lookup tables. |
 
 Substituting $R(b,n) = \exists m\;T(b,n,m)$ into the abstract argument gives the following [equivalent target](Challenges.lean).
 
@@ -52,4 +52,4 @@ lake build
 
 The project pins Lean 4.19.0 and uses no external packages. The build checks [50 examples](Checks.lean), treats warnings as errors, and [audits proof dependencies](Audit.lean) against Lean's standard axioms. Run `lean ChoicePrinciple.lean` to check the shortest argument alone.
 
-[Proof notes](ProofNotes.md) cover the machine conventions, state bounds, the constant-clock separation, and the limits of diagonalization. The classes are defined directly using [clocked, single-tape machines](Machines.lean). Simulations between different machine conventions are outside this formalization.
+[Proof notes](ProofNotes.md) cover the machine conventions, state bounds, the constant-clock separation, and the limits of diagonalization. The classes use [clocked, single-tape machines](Machines.lean). Lean [verifies their acceptance semantics](Semantics.lean). Simulations between different machine conventions are outside this formalization.

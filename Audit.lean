@@ -2,6 +2,7 @@ import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 import Generality
 import FiniteEvidence
+import Semantics
 import Checks
 
 /- Check the transitive dependencies of the project's theorems.
