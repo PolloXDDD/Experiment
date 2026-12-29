@@ -1,26 +1,26 @@
-# Separación de clases en Lean 4
+# Class separation in Lean 4
 
-**Pregunta abierta.** ¿Se puede demostrar que P ≠ NP sin identificar de antemano un lenguaje que las separe? El proyecto estudia el paso lógico entre testigos que varían con cada cota y un mismo testigo para todas. No contiene una demostración de P ≠ NP.
+**Open question.** Can we prove P ≠ NP without first identifying a language that separates them? This experiment studies how to pass from a different witness for each bound to one witness that escapes every bound. P versus NP remains open.
 
-## El argumento en cinco líneas
+## The five-line proof
 
-En [Principio.lean](Principio.lean), `A i x` y `B j x` dicen que el objeto `x` pertenece a un nivel de cada familia. Los objetos, los índices y las funciones que comparan niveles tienen tipos arbitrarios. Escribimos `total A x` cuando algún nivel de A contiene a x.
+In [Principle.lean](Principle.lean), `A i x` and `B j x` express membership in two families of levels. The objects, indices and comparison rules can have arbitrary types. We write `total A x` when some level of A contains x.
 
-1. Supongamos que todo objeto de B pertenece a algún nivel de A.
-2. La hipótesis `Uniformiza` permite elegir una sola regla `k` que lleva cada nivel `j` de B a un nivel `f k j` de A, para todos sus objetos.
-3. La hipótesis `Desborde` ofrece, para esta regla, un nivel `j` y un objeto de B que queda fuera de `A (f k j)`.
-4. Las dos afirmaciones se contradicen.
-5. Por lógica clásica, existe un objeto de B que escapa a todos los niveles de A.
+1. Suppose every object in B belongs to some level of A.
+2. By `Uniformity`, one rule k sends each level j of B into level f(k, j) of A.
+3. By `Gaps`, that particular rule fails on some object x at some level j.
+4. Steps 2 and 3 contradict each other.
+5. Classical logic gives a single object of B outside every level of A.
 
-El teorema `salto` formaliza el argumento. El teorema `criterio` prueba que, bajo inclusión y uniformización, el desborde equivale a la desigualdad de las clases. La equivalencia identifica la obligación pendiente.
+The theorem `separate` proves this implication. Under inclusion and uniformity, `separation_iff_gaps` shows that the gaps are equivalent to the separation. Proving them for the intended classes remains the central problem.
 
-[Generalidad.lean](Generalidad.lean) contiene los ejemplos introductorios de cuantificación y la prueba de que una inclusión puede ser una igualdad.
+[Generality.lean](Generality.lean) gives introductory examples of quantification and explains why inclusion alone allows equality.
 
-## Verificación
+## Verification
 
-Con Lean 4.19.0, sin Mathlib, se pueden comprobar los dos archivos independientemente.
+Both files run independently with Lean 4.19.0 and its standard distribution. No Mathlib installation is required.
 
 ```sh
-lean -DwarningAsError=true Generalidad.lean
-lean -DwarningAsError=true Principio.lean
+lean -DwarningAsError=true Generality.lean
+lean -DwarningAsError=true Principle.lean
 ```
