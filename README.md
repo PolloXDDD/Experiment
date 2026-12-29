@@ -39,6 +39,8 @@ $$
 
 Now the budget b may depend on the whole function f. The quantifier covers arbitrary functions, including noncomputable ones. Bounded functions pass unconditionally. No countable list can dominate every function pointwise.
 
+**Why a list of successful schedules can mislead.** [Enumeration.lean](Enumeration.lean) starts from any countable list of proposed schedules. It constructs two enumerations of exactly the same languages, the empty language and all singletons. One enumeration delays each singleton long enough that every listed schedule eventually passes. The theorems `same_languages`, `scheduled_success` and `no_uniform_bound` verify all three claims. These enumerations depend on the list. The result concerns general reasoning about enumerations and leaves the fixed machine encoding open.
+
 [Diagonal.lean](Diagonal.lean) gives an explicit deterministic witness for each finite stage. A related diagonal construction defeats all machines with descriptions of length at most d. Its pointwise limit falls outside NP itself, so this sequence does not yield the language we need.
 
 ## The finite-pool theorem
