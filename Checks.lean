@@ -1,4 +1,4 @@
-import Machines
+import Lookup
 import FiniteTests
 
 /- Kernel-checked examples. A failed assertion prevents the project from building. -/
@@ -34,6 +34,14 @@ example : ¬ Passes [firstBit.val] [emptyLanguage] [[false]] := by decide
 example : ¬ Passes [firstBit.val] [firstBit] [[false], [true]] := by decide
 example : ¬ Passes [] [] [] := by decide
 example : Passes [firstBit.val] [] [] := by decide
+
+open Clocked.Lookup
+example : evalD (cutoff 0 (fun _ => true)) [] = true := by decide
+example : evalD (cutoff 1 (fun _ => true)) [true, false] = false := by decide
+example : evalD (cutoff 2 (fun w => decide (w = [true, false]))) [true, false] = true :=
+  by decide
+example : evalD (cutoff 2 (fun w => decide (w = [true, false]))) [false, true] = false :=
+  by decide
 
 open FiniteTests
 example : Window singleton singleton 4 3 4 := by decide

@@ -27,6 +27,20 @@ Each machine has a finite transition table and a clock $(c+1)(n+1)^d$. A configu
 
 The clock measures transitions along one branch. The Lean interpreter can explore many branches. The development defines these classes directly and leaves the standard simulation between machine conventions outside the formal proof.
 
+### What finite observations can rule out
+
+[Lookup.lean](Lookup.lean) constructs a deterministic transition table for any language L and cutoff d. It answers every word of length at most d exactly as L does and rejects longer words. The machine uses one step per bit and a final step on the blank cell. Its table can grow with d.
+
+This gives three unconditional results inside the machine model.
+
+| Theorem | Consequence |
+| --- | --- |
+| `no_fixed_inputs` | If the words are fixed before the opponents, one lookup table per candidate defeats the entire pool. |
+| `moving_pool` | If the pool is chosen after the opponents, a single deterministic candidate suffices. It inverts opponent i on the word of i ones. |
+| `transfer` | If every failure of a property can be certified by finitely many input answers, and every language in P has the property, then every language has it. |
+
+The last statement applies even when the finite certificate depends on the language. Consequently, a property that separates P from NP must use more information than such certificates provide.
+
 ## The five-line proof
 
 In [Principle.lean](Principle.lean), `A i x` and `B j x` express membership in two families of levels. The objects and indices have arbitrary types. Write `total A x` when some level of A contains x.
