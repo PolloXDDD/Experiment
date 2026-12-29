@@ -2,7 +2,30 @@
 
 Can a proof establish that one language escapes every polynomial bound without identifying the language in advance?
 
-**Status.** Lean verifies a general separation principle, a reduction to a fixed level and a counterexample to a tempting shortcut. The required lower bound for P versus NP is open.
+**Status.** Lean verifies an exact finite-test characterization for a clocked Turing machine model. The existence of a fixed pool that passes every challenge remains open. This project has not proved P ≠ NP.
+
+## The main theorem
+
+[Machines.lean](Machines.lean) defines P and NP as classes of Boolean languages and proves `Clocked.separation_iff`.
+
+```lean
+theorem separation_iff :
+    P ≠ NP ↔ ∃ pool : List Machine, ∀ tests : List Deterministic,
+      ∃ inputs : List Word, Passes pool tests inputs :=
+  FinitePool.separation_iff evalD eval inclusion
+```
+
+Choose one **fixed finite pool** of nondeterministic machines. An opponent supplies any finite list of deterministic machines. A passing test gives a finite list of words and one pool member that disagrees with each opponent on at least one listed word. The member and the words may depend on the opponent list.
+
+Why does this suffice? If every pool member had a deterministic equivalent, one could put one such equivalent per member into a single finite list. No member could pass against that list. The proof therefore establishes existence without identifying the survivor. The reverse direction uses a singleton pool.
+
+[FinitePool.lean](FinitePool.lean) proves this for arbitrary types of candidates, tests, inputs and outputs. Its central lemma, `compact`, uses no special feature of machines. Every fixed triple of lists in `Clocked.Passes` is decidable. The quantifier over **all** test lists remains unbounded.
+
+### Machine conventions
+
+Each machine has a finite transition table and a clock $(c+1)(n+1)^d$. A configuration uses a two-way infinite tape with symbols zero, one and blank. An accepting branch must reach an accept instruction within its clock. A deterministic machine has at most one action per state and scanned symbol. In this model, `Clocked.inclusion` follows by forgetting that restriction.
+
+The clock measures transitions along one branch. The Lean interpreter can explore many branches. The development defines these classes directly and leaves the standard simulation between machine conventions outside the formal proof.
 
 ## The five-line proof
 
@@ -29,7 +52,7 @@ The grade e of the identity stays fixed. To see the reverse implication, assume 
 
 ### How this applies to P versus NP
 
-The following interpretation uses standard complexity theory. The Lean files verify the abstract theorems. They do not formalize Turing machines or the completeness theorem.
+This alternative interpretation uses standard complexity theory. Its connection to completeness and the simulation overhead of reductions are explained here informally. The machine theorem above is independent of this interpretation.
 
 * Let objects be binary languages and let grade k mean a deterministic many-one reduction in time $O((n+1)^{k+1})$ on a multitape machine.
 * A linear-time identity has grade 0. A grade-j reduction followed by a grade-k reduction has grade $(j+1)(k+1)-1$, since output length is bounded by running time.
@@ -75,6 +98,6 @@ Two checks explain the order of the quantifiers.
 
 ## Verification
 
-Run `lake build` with Lean 4.19.0. The project has no external dependencies and treats warnings as errors. The central proof also runs on its own with `lean Principle.lean`.
+Run `lake build` with Lean 4.19.0. The project has no external dependencies and treats warnings as errors. The build includes [Checks.lean](Checks.lean), which tests the machine semantics and finite predicates. The short abstract proof also runs on its own with `lean Principle.lean`.
 
 [Generality.lean](Generality.lean) contains the introductory examples of quantification and the proof that inclusion alone allows equality.
