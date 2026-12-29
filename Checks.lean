@@ -1,3 +1,5 @@
+import Adaptive
+import TwoWords
 import FixedInputs
 import Lookup
 import FiniteTests
@@ -79,5 +81,15 @@ theorem too_few_words : ¬ Fixed 10 4 2 :=
 theorem no_opponents : Fixed 1 0 0 := (fixed_iff _ _ _).mpr (by decide)
 theorem no_pool : ¬ Fixed 0 0 0 :=
   fun h => (Nat.lt_irrefl _) ((fixed_iff _ _ _).mp h).1
+
+open Clocked.Adaptive
+theorem fixed_five_vs_four : ¬ Fixed 5 4 2 :=
+  fun h => (by decide : ¬ 4 < 2 ^ 2) ((fixed_iff _ _ _).mp h).2
+theorem adaptive_five_vs_four : CanWin 5 4 2 :=
+  (extra_iff (by decide) (by decide)).mpr (by decide)
+theorem one_word_fails : ¬ CanWin 5 4 1 :=
+  fun h => (by decide : ¬ 2 ≤ 1) (need_two (by decide) h)
+theorem two_vs_two : CanWin 2 2 2 ↔ P ≠ NP :=
+  tight_iff (by decide) (by decide) (by decide)
 
 end Checks

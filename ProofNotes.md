@@ -76,6 +76,14 @@ For positive n, take $r = \lfloor\log_2 n\rfloor + 1$. Every machine in this poo
 
 [FixedInputs.lean](FixedInputs.lean) proves that both resource bounds are sharp for fixed inputs. If there are at most n candidates, use one deterministic lookup table per candidate. If $2^r \le n$, use one per possible answer pattern on the selected words. In either case every candidate is matched.
 
+### Choosing two words after the opponents
+
+[Adaptive.lean](Adaptive.lean) takes one candidate for each coordinate of words of length $n+1$. The $n$ opponents have at most $2^n$ joint answer vectors on the $2^{n+1}$ words of this length. Two distinct words therefore yield identical answers from every opponent. Some coordinate differs. Its candidate disagrees with each opponent on at least one of the two words.
+
+This proof uses $n+1$ deterministic candidates. When $n \ge 2$, the two constant opponents rule out success with only one word. When the pool has at most n members, any win implies P ≠ NP. With one word per opponent allowed, the converse also holds. These statements require no closure assumptions.
+
+[TwoWords.lean](TwoWords.lean) considers the stronger demand for one fixed finite pool that supplies such pairs for **all** finite opponent lists. The theorem `pairs_suffice` proves that this would imply P ≠ NP. The reverse direction in `pairs_iff_of_closed` assumes that a Boolean function of finitely many deterministic machine answers can itself be computed by a deterministic clocked machine. This is an explicit hypothesis. The project does not implement that compilation step.
+
 ### A separation the method proves
 
 [Prefix.lean](Prefix.lean) applies the finite-pool theorem to machines with a **constant clock**, including branching machines. In k steps they cannot distinguish k zeros followed by a zero from k zeros followed by a one. A one-state deterministic scanner accepts exactly when it encounters a one. The same scanner beats every constant-clock opponent, with the pair of inputs chosen for that opponent.

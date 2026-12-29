@@ -39,10 +39,10 @@ The bound may now depend on the entire function $f$. This includes noncomputable
 
 Choose a pool of candidates first. Opponents can be **any** list of at most $n$ deterministic machines, with unrestricted descriptions and polynomial clocks. A candidate wins if it disagrees with every opponent on at least one selected word.
 
-* **Words chosen after the opponents.** For every positive $n$, a winning pool of at most $n$ candidates exists if and only if P ≠ NP. With $n+1$ candidates, [deterministic machines suffice](Threshold.lean).
+* **Words chosen after the opponents.** For every positive $n$, a winning pool of at most $n$ candidates exists if and only if P ≠ NP. With $n+1$ candidates, [deterministic machines suffice](Threshold.lean). For $n \ge 2$, [exactly two words suffice](Adaptive.lean) with that extra candidate.
 * **Words chosen before the opponents.** With at most $b$ candidates and $r$ words, [success is possible exactly when](FixedInputs.lean) $n < b$ and $n < 2^r$.
 
-For three opponents, four candidates can use the four patterns `00`, `01`, `10`, `11` on two words. The opponents collectively realize at most three patterns. A missing pattern wins. This argument loses its guarantee when the pool shrinks to three.
+For example, consider two words. Four opponents can cover all four answer patterns `00`, `01`, `10`, `11` if the words are fixed beforehand. When the words are chosen last, five candidates can always beat four opponents. Even the case with two candidates, two opponents and two adaptive words is already [equivalent to P ≠ NP](Checks.lean).
 
 ## Verification
 
@@ -50,6 +50,6 @@ For three opponents, four candidates can use the four patterns `00`, `01`, `10`,
 lake build
 ```
 
-The project pins Lean 4.19.0 and uses no external packages. The build checks [46 examples](Checks.lean), treats warnings as errors, and [audits proof dependencies](Audit.lean) against Lean's standard axioms. Run `lean ChoicePrinciple.lean` to check the shortest argument alone.
+The project pins Lean 4.19.0 and uses no external packages. The build checks [50 examples](Checks.lean), treats warnings as errors, and [audits proof dependencies](Audit.lean) against Lean's standard axioms. Run `lean ChoicePrinciple.lean` to check the shortest argument alone.
 
 [Proof notes](ProofNotes.md) cover the machine conventions, state bounds, the constant-clock separation, and the limits of diagonalization. The classes are defined directly using [clocked, single-tape machines](Machines.lean). Simulations between different machine conventions are outside this formalization.

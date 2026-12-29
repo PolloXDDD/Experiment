@@ -9,6 +9,6 @@ warningAsError = true
 name = "Experiment"
 roots = [
   "ChoicePrinciple", "Principle", "Generality", "Reductions", "FiniteEvidence",
-  "FinitePool", "FiniteTests", "Machines", "Lookup", "Prefix", "Encoding", "StateBound", "Patterns", "Threshold", "FixedInputs",
+  "FinitePool", "FiniteTests", "Machines", "Lookup", "Prefix", "TwoWords", "Encoding", "StateBound", "Patterns", "Threshold", "FixedInputs", "Adaptive",
   "Arithmetic", "Diagonal", "Challenges", "Enumeration", "Checks", "Audit"
 ]
