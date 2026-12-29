@@ -54,6 +54,25 @@ For example, (k + 1, 0) witnesses strict inclusion at grade k in both systems. T
 
 This rules out a general inference from bounded observations of the reduction relation. It leaves open proofs that use further structure or reason about all grades at once.
 
+## A finite pool with growing tests
+
+[FiniteTests.lean](FiniteTests.lean) handles two enumerations A and B of functions on the natural numbers. A finite test asks whether one of the first b candidates in B can disagree with every one of the first n functions in A. Each disagreement must occur among the first m observations. Different opponents can have different witnesses.
+
+The theorem `bounded_iff` proves the following for every fixed b.
+
+$$
+\forall n\;\exists m\;\mathrm{Window}(A,B,b,n,m)
+\quad\Longleftrightarrow\quad
+\exists j<b\;\forall i\; A_i\ne B_j.
+$$
+
+The candidate can change at each stage. If every candidate had a matching function in A, finitely many matches would fit inside some common prefix of A. That prefix defeats the entire pool.
+
+Two checks explain the order of the quantifiers.
+
+* `growing_pool` uses the same enumeration on both sides. The singleton at n escapes the previous n singletons, so letting b grow with n gives a misleading success at every stage.
+* `no_fixed_window` shows that if A realizes every finite pattern, any fixed observation bound m eventually fails. Polynomial-time languages can realize finite patterns by lookup.
+
 ## Verification
 
 Run `lake build` with Lean 4.19.0. The project has no external dependencies and treats warnings as errors. The central proof also runs on its own with `lean Principle.lean`.
