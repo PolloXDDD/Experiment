@@ -66,6 +66,12 @@ Each machine has a finite transition table and a clock $(c+1)(n+1)^d$. A configu
 
 The clock measures transitions along one branch. The Lean interpreter can explore many branches. The development defines these classes directly and leaves the standard simulation between machine conventions outside the formal proof.
 
+### A separation the method proves
+
+[Prefix.lean](Prefix.lean) applies the finite-pool theorem to machines with a **constant clock**, including branching machines. In k steps they cannot distinguish k zeros followed by a zero from k zeros followed by a one. A one-state deterministic scanner accepts exactly when it encounters a one. The same scanner beats every constant-clock opponent, with the pair of inputs chosen for that opponent.
+
+The theorem `constant_vs_NP` proves a strict separation for this restriction. The theorem `too_short_iff` locates the limit of the argument. In this clock convention, the probe is out of reach for some k exactly when the clock has degree zero. The scanner itself belongs to P.
+
 ### What finite observations can rule out
 
 [Lookup.lean](Lookup.lean) constructs a deterministic transition table for any language L and cutoff d. It answers every word of length at most d exactly as L does and rejects longer words. The machine uses one step per bit and a final step on the blank cell. Its table can grow with d.

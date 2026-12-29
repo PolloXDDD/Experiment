@@ -1,6 +1,8 @@
 import Lookup
 import FiniteTests
 import Arithmetic
+import Prefix
+import Enumeration
 
 /- Kernel-checked examples. A failed assertion prevents the project from building. -/
 namespace Checks
@@ -59,5 +61,12 @@ example : word 4 = [true, false] := by decide
 example : ¬ Arithmetic.Test 0 0 0 := by decide
 example : Arithmetic.Test 1 0 0 := by decide
 example : ¬ Arithmetic.Test 4 4 4 := by decide
+
+example : evalD Prefix.scan [false, false, true] = true := by decide
+example : evalD Prefix.scan [false, false, false] = false := by decide
+example : Prefix.scan.val.clock (Prefix.probe 20 true) = 22 := by decide
+example : Challenges.delay (fun i b => i + b) 0 = 5 := by decide
+example : Window (Challenges.slow (fun i b => i + b)) Challenges.fast 2 4 1 := by decide
+example : ¬ Window (Challenges.slow (fun i b => i + b)) Challenges.fast 2 6 1 := by decide
 
 end Checks
